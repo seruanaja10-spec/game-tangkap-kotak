@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Game Tangkap Kotak</title>
+    <style>
+        body {
+            text-align: center;
+            font-family: Arial;
+            background: #f0f0f0;
+        }
+        #gameArea {
+            width: 400px;
+            height: 400px;
+            background: white;
+            margin: 20px auto;
+            position: relative;
+            border: 2px solid black;
+        }
+        .box {
+            width: 50px;
+            height: 50px;
+            background: red;
+            position: absolute;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<h1>🎮 Game Tangkap Kotak</h1>
+<p>Skor: <span id="score">0</span></p>
+<p>Waktu: <span id="time">10</span> detik</p>
+<button onclick="startGame()">Mulai Game</button>
+
+<div id="gameArea"></div>
+
+<script>
+let score = 0;
+let time = 10;
+let gameInterval;
+let boxInterval;
+
+function startGame() {
+    score = 0;
+    time = 10;
+    document.getElementById("score").innerText = score;
+    document.getElementById("time").innerText = time;
+
+    gameInterval = setInterval(() => {
+        time--;
+        document.getElementById("time").innerText = time;
+
+        if (time <= 0) {
+            clearInterval(gameInterval);
+            clearInterval(boxInterval);
+            alert("Game Over! Skor kamu: " + score);
+        }
+    }, 1000);
+
+    boxInterval = setInterval(createBox, 800);
+}
+
+function createBox() {
+    const gameArea = document.getElementById("gameArea");
+    gameArea.innerHTML = "";
+
+    const box = document.createElement("div");
+    box.classList.add("box");
+
+    const x = Math.random() * 350;
+    const y = Math.random() * 350;
+
+    box.style.left = x + "px";
+    box.style.top = y + "px";
+
+    box.onclick = () => {
+        score++;
+        document.getElementById("score").innerText = score;
+        box.remove();
+    };
+
+    gameArea.appendChild(box);
+}
+</script>
+
+</body>
+</html>
